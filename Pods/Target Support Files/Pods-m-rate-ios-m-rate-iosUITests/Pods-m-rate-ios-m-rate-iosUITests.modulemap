@@ -1,0 +1,6 @@
+framework module Pods_m_rate_ios_m_rate_iosUITests {
+  umbrella header "Pods-m-rate-ios-m-rate-iosUITests-umbrella.h"
+
+  export *
+  module * { export * }
+}
