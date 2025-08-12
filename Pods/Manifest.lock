@@ -1,16 +1,32 @@
 PODS:
   - Alamofire (5.10.2)
+  - OHHTTPStubs/Core (9.1.0)
+  - OHHTTPStubs/Default (9.1.0):
+    - OHHTTPStubs/Core
+    - OHHTTPStubs/JSON
+    - OHHTTPStubs/NSURLSession
+    - OHHTTPStubs/OHPathHelpers
+  - OHHTTPStubs/JSON (9.1.0):
+    - OHHTTPStubs/Core
+  - OHHTTPStubs/NSURLSession (9.1.0):
+    - OHHTTPStubs/Core
+  - OHHTTPStubs/OHPathHelpers (9.1.0)
+  - OHHTTPStubs/Swift (9.1.0):
+    - OHHTTPStubs/Default
 
 DEPENDENCIES:
   - Alamofire
+  - OHHTTPStubs/Swift
 
 SPEC REPOS:
   trunk:
     - Alamofire
+    - OHHTTPStubs
 
 SPEC CHECKSUMS:
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
+  OHHTTPStubs: 90eac6d8f2c18317baeca36698523dc67c513831
 
-PODFILE CHECKSUM: 5aae8d6747de22794b012610e1c7f97ca8da21c0
+PODFILE CHECKSUM: 84421d90539fca036743d7cdb3a3f4a3f80d9424
 
 COCOAPODS: 1.16.2

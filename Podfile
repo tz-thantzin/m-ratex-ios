@@ -11,6 +11,8 @@ target 'm-rate-ios' do
   target 'm-rate-iosTests' do
     inherit! :search_paths
     # Pods for testing
+    pod 'OHHTTPStubs/Swift'
+    
   end
 
   target 'm-rate-iosUITests' do

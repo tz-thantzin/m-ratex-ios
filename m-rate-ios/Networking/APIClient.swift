@@ -8,12 +8,27 @@
 import Foundation
 import Alamofire
 
-enum NetworkError: Error {
+enum NetworkError: Error, Equatable {
     case invalidResponse
     case decodingError
     case serverError
     case unknown(Error)
+
+    static func == (lhs: NetworkError, rhs: NetworkError) -> Bool {
+        switch (lhs, rhs) {
+        case (.invalidResponse, .invalidResponse),
+             (.decodingError, .decodingError),
+             (.serverError, .serverError):
+            return true
+        case (.unknown, .unknown):
+
+            return true
+        default:
+            return false
+        }
+    }
 }
+
 
 final class APIClient {
     static let shared = APIClient()

@@ -8,9 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		1CA92D012E4B36D40010492A /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 1CA92D002E4B36D40010492A /* README.md */; };
-		2AFBD6F7FC4E707A425A2204 /* Pods_m_rate_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5630C73B7C2F19488A83E25E /* Pods_m_rate_ios.framework */; };
-		3E323275A2FD55DFD9467A7A /* Pods_m_rate_ios_m_rate_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5901544B15C3BECE7636446D /* Pods_m_rate_ios_m_rate_iosUITests.framework */; };
-		569E5C65C85B161565EA1EB9 /* Pods_m_rate_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94D621F996140A9B839F0FE6 /* Pods_m_rate_iosTests.framework */; };
+		A2E58E07C2D3150FAAC01FD5 /* Pods_m_rate_ios_m_rate_iosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 57F0ADC0BBFE4F0D49242362 /* Pods_m_rate_ios_m_rate_iosUITests.framework */; };
+		BFC0880524F46DA9B99369D7 /* Pods_m_rate_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 545C663EE6FFD210558BBC0B /* Pods_m_rate_ios.framework */; };
+		D63F4F3F4A906111F454FDD6 /* Pods_m_rate_iosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6D2FF079AD64DAB5FF4D135 /* Pods_m_rate_iosTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,19 +31,19 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		1976238AD64AFCB978957D4E /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
+		14A9EADDC1A6D113D3E479ED /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig"; path = "Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		1C58FE3B2E4A3325001AE9AF /* m-rate-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "m-rate-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C58FE512E4A332D001AE9AF /* m-rate-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "m-rate-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C58FE5B2E4A332D001AE9AF /* m-rate-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "m-rate-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1CA92D002E4B36D40010492A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		28DA0A00ED0AE476D8E7E144 /* Pods-m-rate-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios.release.xcconfig"; path = "Target Support Files/Pods-m-rate-ios/Pods-m-rate-ios.release.xcconfig"; sourceTree = "<group>"; };
-		2FD4E94BD156D87369F7FE54 /* Pods-m-rate-ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-ios/Pods-m-rate-ios.debug.xcconfig"; sourceTree = "<group>"; };
-		5339125CE9E2F4D97C6E32A7 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		5630C73B7C2F19488A83E25E /* Pods_m_rate_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		5901544B15C3BECE7636446D /* Pods_m_rate_ios_m_rate_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_ios_m_rate_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		94D621F996140A9B839F0FE6 /* Pods_m_rate_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		CA8ED80ECBBAC5D574664C1A /* Pods-m-rate-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-iosTests.release.xcconfig"; path = "Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests.release.xcconfig"; sourceTree = "<group>"; };
-		FC7A1D6EB8101F4396174C94 /* Pods-m-rate-iosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-iosTests.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests.debug.xcconfig"; sourceTree = "<group>"; };
+		48E5A3CA7F1C55B0CE6858A3 /* Pods-m-rate-iosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-iosTests.release.xcconfig"; path = "Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests.release.xcconfig"; sourceTree = "<group>"; };
+		545C663EE6FFD210558BBC0B /* Pods_m_rate_ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		57F0ADC0BBFE4F0D49242362 /* Pods_m_rate_ios_m_rate_iosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_ios_m_rate_iosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A1143C00F1C23E88974450C /* Pods-m-rate-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios.release.xcconfig"; path = "Target Support Files/Pods-m-rate-ios/Pods-m-rate-ios.release.xcconfig"; sourceTree = "<group>"; };
+		5E0CC81013A9A859C25CAE31 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		D6D2FF079AD64DAB5FF4D135 /* Pods_m_rate_iosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_m_rate_iosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3E521E78EE17909061B03EF /* Pods-m-rate-ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-ios.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-ios/Pods-m-rate-ios.debug.xcconfig"; sourceTree = "<group>"; };
+		F90D2DEE24FE8286ED5945ED /* Pods-m-rate-iosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-m-rate-iosTests.debug.xcconfig"; path = "Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -87,7 +87,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2AFBD6F7FC4E707A425A2204 /* Pods_m_rate_ios.framework in Frameworks */,
+				BFC0880524F46DA9B99369D7 /* Pods_m_rate_ios.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -95,7 +95,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				569E5C65C85B161565EA1EB9 /* Pods_m_rate_iosTests.framework in Frameworks */,
+				D63F4F3F4A906111F454FDD6 /* Pods_m_rate_iosTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,23 +103,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3E323275A2FD55DFD9467A7A /* Pods_m_rate_ios_m_rate_iosUITests.framework in Frameworks */,
+				A2E58E07C2D3150FAAC01FD5 /* Pods_m_rate_ios_m_rate_iosUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		015CFF691704DC52C989CA3B /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				5630C73B7C2F19488A83E25E /* Pods_m_rate_ios.framework */,
-				5901544B15C3BECE7636446D /* Pods_m_rate_ios_m_rate_iosUITests.framework */,
-				94D621F996140A9B839F0FE6 /* Pods_m_rate_iosTests.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		1C58FE322E4A3325001AE9AF = {
 			isa = PBXGroup;
 			children = (
@@ -129,8 +119,8 @@
 				1C58FE5E2E4A332D001AE9AF /* m-rate-iosUITests */,
 				1C58FE3C2E4A3325001AE9AF /* Products */,
 				AC06E62FAD0605FD2868D267 /* Pods */,
-				015CFF691704DC52C989CA3B /* Frameworks */,
 				1CA92D002E4B36D40010492A /* README.md */,
+				5E86C8A9F658C2B2ED42D48B /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -144,15 +134,25 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		5E86C8A9F658C2B2ED42D48B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				545C663EE6FFD210558BBC0B /* Pods_m_rate_ios.framework */,
+				57F0ADC0BBFE4F0D49242362 /* Pods_m_rate_ios_m_rate_iosUITests.framework */,
+				D6D2FF079AD64DAB5FF4D135 /* Pods_m_rate_iosTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		AC06E62FAD0605FD2868D267 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				2FD4E94BD156D87369F7FE54 /* Pods-m-rate-ios.debug.xcconfig */,
-				28DA0A00ED0AE476D8E7E144 /* Pods-m-rate-ios.release.xcconfig */,
-				5339125CE9E2F4D97C6E32A7 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */,
-				1976238AD64AFCB978957D4E /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */,
-				FC7A1D6EB8101F4396174C94 /* Pods-m-rate-iosTests.debug.xcconfig */,
-				CA8ED80ECBBAC5D574664C1A /* Pods-m-rate-iosTests.release.xcconfig */,
+				F3E521E78EE17909061B03EF /* Pods-m-rate-ios.debug.xcconfig */,
+				5A1143C00F1C23E88974450C /* Pods-m-rate-ios.release.xcconfig */,
+				5E0CC81013A9A859C25CAE31 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */,
+				14A9EADDC1A6D113D3E479ED /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */,
+				F90D2DEE24FE8286ED5945ED /* Pods-m-rate-iosTests.debug.xcconfig */,
+				48E5A3CA7F1C55B0CE6858A3 /* Pods-m-rate-iosTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -164,11 +164,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1C58FE642E4A332D001AE9AF /* Build configuration list for PBXNativeTarget "m-rate-ios" */;
 			buildPhases = (
-				B40BD9E0D7DBC58394CE750D /* [CP] Check Pods Manifest.lock */,
+				BF97050229654E5C2E7B0634 /* [CP] Check Pods Manifest.lock */,
 				1C58FE372E4A3325001AE9AF /* Sources */,
 				1C58FE382E4A3325001AE9AF /* Frameworks */,
 				1C58FE392E4A3325001AE9AF /* Resources */,
-				09F1A0FF085D545085F0137E /* [CP] Embed Pods Frameworks */,
+				466E48C47D3E69A628338E21 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -187,10 +187,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1C58FE692E4A332D001AE9AF /* Build configuration list for PBXNativeTarget "m-rate-iosTests" */;
 			buildPhases = (
-				C51F1658DF88771CEC01B2FE /* [CP] Check Pods Manifest.lock */,
+				D2EFBA69B7DF8333CB18CCD2 /* [CP] Check Pods Manifest.lock */,
 				1C58FE4D2E4A332D001AE9AF /* Sources */,
 				1C58FE4E2E4A332D001AE9AF /* Frameworks */,
 				1C58FE4F2E4A332D001AE9AF /* Resources */,
+				B80445082EBF2FC8A2DF20BE /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -209,11 +210,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1C58FE6C2E4A332D001AE9AF /* Build configuration list for PBXNativeTarget "m-rate-iosUITests" */;
 			buildPhases = (
-				274BCB701976DAC3821BCFC7 /* [CP] Check Pods Manifest.lock */,
+				86CA590DDE08319F64BEE2F1 /* [CP] Check Pods Manifest.lock */,
 				1C58FE572E4A332D001AE9AF /* Sources */,
 				1C58FE582E4A332D001AE9AF /* Frameworks */,
 				1C58FE592E4A332D001AE9AF /* Resources */,
-				2C2A9A77056D69A3BC05F1F4 /* [CP] Embed Pods Frameworks */,
+				178CA92AFB2FB5DF5F447552 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -298,7 +299,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		09F1A0FF085D545085F0137E /* [CP] Embed Pods Frameworks */ = {
+		178CA92AFB2FB5DF5F447552 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		466E48C47D3E69A628338E21 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -319,7 +341,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios/Pods-m-rate-ios-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		274BCB701976DAC3821BCFC7 /* [CP] Check Pods Manifest.lock */ = {
+		86CA590DDE08319F64BEE2F1 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -341,28 +363,28 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		2C2A9A77056D69A3BC05F1F4 /* [CP] Embed Pods Frameworks */ = {
+		B80445082EBF2FC8A2DF20BE /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			inputPaths = (
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-m-rate-ios-m-rate-iosUITests/Pods-m-rate-ios-m-rate-iosUITests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-m-rate-iosTests/Pods-m-rate-iosTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		B40BD9E0D7DBC58394CE750D /* [CP] Check Pods Manifest.lock */ = {
+		BF97050229654E5C2E7B0634 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -384,7 +406,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C51F1658DF88771CEC01B2FE /* [CP] Check Pods Manifest.lock */ = {
+		D2EFBA69B7DF8333CB18CCD2 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -448,7 +470,7 @@
 /* Begin XCBuildConfiguration section */
 		1C58FE652E4A332D001AE9AF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2FD4E94BD156D87369F7FE54 /* Pods-m-rate-ios.debug.xcconfig */;
+			baseConfigurationReference = F3E521E78EE17909061B03EF /* Pods-m-rate-ios.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -478,7 +500,7 @@
 		};
 		1C58FE662E4A332D001AE9AF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 28DA0A00ED0AE476D8E7E144 /* Pods-m-rate-ios.release.xcconfig */;
+			baseConfigurationReference = 5A1143C00F1C23E88974450C /* Pods-m-rate-ios.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -544,7 +566,7 @@
 				DEVELOPMENT_TEAM = LSBJ55A38U;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -608,7 +630,7 @@
 				DEVELOPMENT_TEAM = LSBJ55A38U;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -629,7 +651,7 @@
 		};
 		1C58FE6A2E4A332D001AE9AF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = FC7A1D6EB8101F4396174C94 /* Pods-m-rate-iosTests.debug.xcconfig */;
+			baseConfigurationReference = F90D2DEE24FE8286ED5945ED /* Pods-m-rate-iosTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -649,7 +671,7 @@
 		};
 		1C58FE6B2E4A332D001AE9AF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CA8ED80ECBBAC5D574664C1A /* Pods-m-rate-iosTests.release.xcconfig */;
+			baseConfigurationReference = 48E5A3CA7F1C55B0CE6858A3 /* Pods-m-rate-iosTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -669,7 +691,7 @@
 		};
 		1C58FE6D2E4A332D001AE9AF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5339125CE9E2F4D97C6E32A7 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */;
+			baseConfigurationReference = 5E0CC81013A9A859C25CAE31 /* Pods-m-rate-ios-m-rate-iosUITests.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -687,7 +709,7 @@
 		};
 		1C58FE6E2E4A332D001AE9AF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1976238AD64AFCB978957D4E /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */;
+			baseConfigurationReference = 14A9EADDC1A6D113D3E479ED /* Pods-m-rate-ios-m-rate-iosUITests.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
