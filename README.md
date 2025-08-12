@@ -14,7 +14,17 @@ This project is built with **Swift**, following the **MVVM architecture**, uses 
 - Network layer using Alamofire with proper error handling  
 
 ---
+## Screenshots
 
+## Splash Screen
+<img src="screenshots/splash.png" alt="Splash Screen" width="400" />
+
+---
+
+## Rates List
+<img src="screenshots/home.png"  alt="Showing Currency list" width="400"/>
+
+---
 ## Requirements
 
 - iOS 12.0+  

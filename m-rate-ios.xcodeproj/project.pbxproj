@@ -75,6 +75,11 @@
 			path = "m-rate-iosUITests";
 			sourceTree = "<group>";
 		};
+		1CA92D022E4B38890010492A /* screenshots */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = screenshots;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -118,6 +123,7 @@
 		1C58FE322E4A3325001AE9AF = {
 			isa = PBXGroup;
 			children = (
+				1CA92D022E4B38890010492A /* screenshots */,
 				1C58FE3D2E4A3325001AE9AF /* m-rate-ios */,
 				1C58FE542E4A332D001AE9AF /* m-rate-iosTests */,
 				1C58FE5E2E4A332D001AE9AF /* m-rate-iosUITests */,
@@ -170,6 +176,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				1C58FE3D2E4A3325001AE9AF /* m-rate-ios */,
+				1CA92D022E4B38890010492A /* screenshots */,
 			);
 			name = "m-rate-ios";
 			productName = "m-rate-ios";
