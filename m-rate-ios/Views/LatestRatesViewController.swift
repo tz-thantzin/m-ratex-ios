@@ -21,7 +21,7 @@ class LatestRatesViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "CBM Forex Rates"
+
         setupSearch()
         configureSegments()
         setupBindings() //Rates as of: {Date}
@@ -70,10 +70,10 @@ class LatestRatesViewController: UIViewController {
             self.tableView.reloadData()
         }
         
-        viewModel.onError = { [weak self] error in
+        viewModel.onError = { [weak self] _ in
             guard let self = self else { return }
             self.hideLoadingIndicator()
-            self.showError(error)
+            self.showError()
         }
     }
     
@@ -96,9 +96,9 @@ class LatestRatesViewController: UIViewController {
         tableView.backgroundView = nil
     }
     
-    private func showError(_ message: String) {
+    private func showError() {
         let label = UILabel()
-        label.text = message
+        label.text = "Server error"
         label.textAlignment = .center
         label.textColor = .systemRed
         tableView.backgroundView = label

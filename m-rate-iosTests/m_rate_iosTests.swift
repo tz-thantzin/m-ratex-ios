@@ -8,7 +8,7 @@
 import XCTest
 import OHHTTPStubs
 
-@testable import m_rate_ios // Replace with your app target name
+@testable import m_rate_ios
 
 final class APIClientTests: XCTestCase {
 

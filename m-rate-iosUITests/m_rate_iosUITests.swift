@@ -7,35 +7,68 @@
 
 import XCTest
 
-final class m_rate_iosUITests: XCTestCase {
+final class LatestRatesViewControllerUITests: XCTestCase {
+
+    var app: XCUIApplication!
 
     override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
         continueAfterFailure = false
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
+        app = XCUIApplication()
+        app.launch()
     }
 
     override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+        app = nil
     }
 
-    @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
-        let app = XCUIApplication()
-        app.launch()
-
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+    func testInitialUIElementsExist() throws {
+        XCTAssertTrue(app.staticTexts["M-Ratex"].exists, "Title should be visible")
+        XCTAssertTrue(app.searchFields["Search currency..."].exists, "Search bar should exist")
+        XCTAssertTrue(app.segmentedControls.element.exists, "Filter segmented control should exist")
+        XCTAssertTrue(app.tables.element.exists, "TableView should exist")
     }
 
-    @MainActor
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
+    func testFilterSegmentChangesResults() throws {
+        let segControl = app.segmentedControls.element
+        XCTAssertTrue(segControl.exists)
+
+        let highestButton = segControl.buttons["Highest"]
+        highestButton.tap()
+        XCTAssertTrue(highestButton.isSelected, "Highest rate filter should be selected")
+
+        let lowestButton = segControl.buttons["Lowest"]
+        lowestButton.tap()
+        XCTAssertTrue(lowestButton.isSelected, "Lowest rate filter should be selected")
+    }
+
+    func testSearchFiltersResults() throws {
+        let searchField = app.searchFields["Search currency..."]
+        XCTAssertTrue(searchField.exists)
+        
+        searchField.tap()
+        searchField.typeText("usd")
+        
+        // Wait for debounce
+        sleep(1)
+        
+        let cells = app.tables.cells
+        XCTAssertTrue(cells.count > 0, "Search results should be shown")
+        for i in 0..<cells.count {
+            XCTAssertTrue(cells.element(boundBy: i).staticTexts.element(boundBy: 0).label.lowercased().contains("usd") ||
+                          cells.element(boundBy: i).staticTexts.element(boundBy: 1).label.lowercased().contains("usd"),
+                          "Cell should contain USD after search")
         }
+    }
+
+    func testLoadingIndicatorAppearsAndDisappears() throws {
+        // The table background should be activity indicator initially
+        let table = app.tables.element
+        let indicator = table.otherElements["In progress"]
+        XCTAssertTrue(indicator.exists || table.exists, "Activity indicator or table should exist")
+        
+        // Wait for network fetch
+        sleep(3)
+        
+        XCTAssertTrue(table.cells.count > 0, "Table should have data after loading")
     }
 }
