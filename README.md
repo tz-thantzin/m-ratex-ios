@@ -8,8 +8,9 @@ This project is built with **Swift**, following the **MVVM architecture**, uses 
 ## Features
 
 - Fetch latest forex rates from the Central Bank of Myanmar API  
-- Display rates in a searchable, sortable list  
-- Supports filtering by currency code and sorting by alphabetical order, highest and lowest rates  
+- Clean list of rates; tap a currency to open it and read the rate both ways  
+- Search by currency code or name, and sort by major currencies, A–Z, highest or lowest rate  
+- Supports dark mode, Dynamic Type, landscape and iPad  
 - Clean MVVM architecture for maintainability and testability  
 - Network layer using Alamofire with proper error handling  
 
@@ -22,7 +23,16 @@ This project is built with **Swift**, following the **MVVM architecture**, uses 
 ---
 
 ## Rates List
-<img src="screenshots/home.png"  alt="Showing Currency list" width="400"/>
+<img src="screenshots/home.png"  alt="List of rates with the US dollar open" width="400"/>
+
+## Opening a Currency
+<img src="screenshots/open.png"  alt="Japanese yen opened in the list" width="400"/>
+
+## Search
+<img src="screenshots/search.png"  alt="List filtered by the word dollar" width="400"/>
+
+## Dark Mode
+<img src="screenshots/dark.png"  alt="List of rates in dark mode" width="400"/>
 
 ---
 ## Requirements

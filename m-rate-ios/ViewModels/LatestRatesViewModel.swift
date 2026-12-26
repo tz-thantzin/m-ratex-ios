@@ -6,7 +6,6 @@
 //
 // ViewModels/LatestRatesViewModel.swift
 import Foundation
-import UIKit
 
 enum FilterOption {
     case none
@@ -17,11 +16,15 @@ enum FilterOption {
 
 final class LatestRatesViewModel {
     private(set) var forex: ForexModel?
-    private(set) var filteredRates: [(code: String, rate: Double)] = []
+    private(set) var filteredRates: [CurrencyRate] = []
 
-    private var allRates: [(code: String, rate: Double)] = []
-    
-    
+    private var allRates: [CurrencyRate] = []
+    private var search = ""
+    private var filter: FilterOption = .none
+
+    /// The currencies the Central Bank lists first. Everything else follows by code.
+    private static let majors = ["USD", "EUR", "SGD", "GBP", "CHF", "JPY"]
+
     var onUpdate: (() -> Void)?
     var onError: ((String) -> Void)?
     
@@ -30,62 +33,73 @@ final class LatestRatesViewModel {
     func fetchLatest() {
         APIClient.shared.fetchLatest { [weak self] result in
             DispatchQueue.main.async {
+                guard let self = self else { return }
                 switch result {
                 case .success(let model):
-                    self?.forex = model
-                    self?.prepareRates(from: model.rates)
-                    self?.filteredRates = self?.allRates ?? []
-                    self?.onUpdate?()
+                    self.forex = model
+                    self.allRates = Self.rates(from: model.rates)
+                    // Keeps any search or sort chosen while the rates were loading.
+                    self.applyFilter(search: self.search, filter: self.filter)
                 case .failure(let error):
-                    self?.onError?(Self.errorMessage(for: error))
+                    self.onError?(Self.errorMessage(for: error))
                 }
             }
         }
     }
 
-    private func prepareRates(from dict: [String: String]) {
-        var arr: [(String, Double)] = []
-        for (k, v) in dict {
-            if let d = Double(v.replacingOccurrences(of: ",", with: "")) {
-                arr.append((k, d))
-            } else {
-                // try to parse non numeric? we can skip or set 0
-                arr.append((k, 0.0))
+    private static func rates(from dict: [String: String]) -> [CurrencyRate] {
+        dict.compactMap { code, value in
+            guard let quoted = Double(value.replacingOccurrences(of: ",", with: "")), quoted > 0 else {
+                return nil
             }
+            return CurrencyRate(code: code, quoted: quoted)
         }
-        allRates = arr
     }
 
     // Filtering / sorting
     func applyFilter(search: String, filter: FilterOption) {
+        self.search = search
+        self.filter = filter
+
         var results = allRates
 
-        if !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            let q = search.lowercased()
-            results = results.filter { $0.0.lowercased().contains(q) }
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !query.isEmpty {
+            results = results.filter {
+                $0.code.localizedCaseInsensitiveContains(query)
+                    || $0.name.localizedCaseInsensitiveContains(query)
+            }
         }
 
         switch filter {
         case .none:
-            break
+            results.sort { Self.majorsFirst($0.code, $1.code) }
         case .alphabetical:
-            results.sort { $0.0 < $1.0 }
+            results.sort { $0.code < $1.code }
         case .highestRate:
-            results.sort { $0.rate > $1.rate }
+            results.sort { $0.kyat > $1.kyat }
         case .lowestRate:
-            results.sort { $0.rate < $1.rate }
+            results.sort { $0.kyat < $1.kyat }
         }
 
         filteredRates = results
         onUpdate?()
     }
+
+    private static func majorsFirst(_ lhs: String, _ rhs: String) -> Bool {
+        let left = majors.firstIndex(of: lhs) ?? majors.count
+        let right = majors.firstIndex(of: rhs) ?? majors.count
+        return left == right ? lhs < rhs : left < right
+    }
     
     private static func errorMessage(for error: NetworkError) -> String {
         switch error {
-        case .decodingError: return "Data error"
-        case .serverError: return "Server error"
-        case .invalidResponse: return "Invalid response"
-        case .unknown(let err): return err.localizedDescription
+        case .decodingError, .invalidResponse:
+            return "The Central Bank of Myanmar sent rates this app can’t read. Try again later."
+        case .serverError:
+            return "The Central Bank of Myanmar’s server isn’t responding. Try again in a few minutes."
+        case .unknown:
+            return "Check your internet connection, then try again."
         }
     }
     

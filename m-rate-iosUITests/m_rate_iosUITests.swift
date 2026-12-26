@@ -13,11 +13,13 @@ final class LatestRatesViewControllerUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launch()
     }
 
     override func tearDownWithError() throws {
+        XCUIDevice.shared.orientation = .portrait
         app = nil
     }
 
@@ -70,5 +72,39 @@ final class LatestRatesViewControllerUITests: XCTestCase {
         sleep(3)
         
         XCTAssertTrue(table.cells.count > 0, "Table should have data after loading")
+    }
+
+    func testTappingNoteOpensIt() throws {
+        let euro = app.tables.cells.containing(.staticText, identifier: "EUR").element
+        XCTAssertTrue(euro.waitForExistence(timeout: 10), "Rates should load")
+        XCTAssertFalse(euro.isSelected, "Only the US dollar should start open")
+
+        euro.tap()
+        XCTAssertTrue(euro.isSelected, "Tapped note should open")
+
+        euro.tap()
+        XCTAssertFalse(euro.isSelected, "Tapping again should close it")
+    }
+
+    func testSearchWithNoMatchExplainsWhy() throws {
+        try assertNoMatchMessageIsVisible()
+    }
+
+    func testSearchWithNoMatchExplainsWhyInLandscape() throws {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        try assertNoMatchMessageIsVisible()
+    }
+
+    private func assertNoMatchMessageIsVisible() throws {
+        XCTAssertTrue(app.tables.cells.firstMatch.waitForExistence(timeout: 10), "Rates should load")
+
+        let searchField = app.searchFields["Search currency..."]
+        searchField.tap()
+        searchField.typeText("zzz")
+
+        let message = app.staticTexts["No currency matches “zzz”"]
+        XCTAssertTrue(message.waitForExistence(timeout: 3))
+        XCTAssertTrue(message.isHittable, "Message should not sit behind the keyboard")
+        XCTAssertEqual(app.tables.cells.count, 0)
     }
 }
