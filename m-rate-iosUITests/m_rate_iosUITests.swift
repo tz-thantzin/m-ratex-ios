@@ -9,7 +9,9 @@ import XCTest
 
 final class LatestRatesViewControllerUITests: XCTestCase {
 
-    var app: XCUIApplication!
+    private var app: XCUIApplication!
+    private var searchField: XCUIElement { app.searchFields["Search currency..."] }
+    private var cells: XCUIElementQuery { app.tables.cells }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
@@ -25,86 +27,74 @@ final class LatestRatesViewControllerUITests: XCTestCase {
 
     func testInitialUIElementsExist() throws {
         XCTAssertTrue(app.staticTexts["M-Ratex"].exists, "Title should be visible")
-        XCTAssertTrue(app.searchFields["Search currency..."].exists, "Search bar should exist")
+        XCTAssertTrue(searchField.exists, "Search bar should exist")
         XCTAssertTrue(app.segmentedControls.element.exists, "Filter segmented control should exist")
         XCTAssertTrue(app.tables.element.exists, "TableView should exist")
     }
 
+    func testRatesLoad() throws {
+        waitForRates()
+        XCTAssertFalse(app.activityIndicators.element.exists, "Spinner should go away once rates load")
+    }
+
     func testFilterSegmentChangesResults() throws {
-        let segControl = app.segmentedControls.element
-        XCTAssertTrue(segControl.exists)
+        waitForRates()
+        let segments = app.segmentedControls.element
 
-        let highestButton = segControl.buttons["Highest"]
-        highestButton.tap()
-        XCTAssertTrue(highestButton.isSelected, "Highest rate filter should be selected")
+        segments.buttons["Highest"].tap()
+        XCTAssertTrue(segments.buttons["Highest"].isSelected)
+        let highest = cells.firstMatch.label
 
-        let lowestButton = segControl.buttons["Lowest"]
-        lowestButton.tap()
-        XCTAssertTrue(lowestButton.isSelected, "Lowest rate filter should be selected")
+        segments.buttons["Lowest"].tap()
+        XCTAssertTrue(segments.buttons["Lowest"].isSelected)
+        XCTAssertNotEqual(cells.firstMatch.label, highest, "Order should change")
     }
 
     func testSearchFiltersResults() throws {
-        let searchField = app.searchFields["Search currency..."]
-        XCTAssertTrue(searchField.exists)
-        
+        waitForRates()
         searchField.tap()
         searchField.typeText("usd")
-        
-        // Wait for debounce
-        sleep(1)
-        
-        let cells = app.tables.cells
-        XCTAssertTrue(cells.count > 0, "Search results should be shown")
-        for i in 0..<cells.count {
-            XCTAssertTrue(cells.element(boundBy: i).staticTexts.element(boundBy: 0).label.lowercased().contains("usd") ||
-                          cells.element(boundBy: i).staticTexts.element(boundBy: 1).label.lowercased().contains("usd"),
-                          "Cell should contain USD after search")
-        }
+
+        let singleResult = expectation(for: NSPredicate(format: "count == 1"), evaluatedWith: cells)
+        wait(for: [singleResult], timeout: 5)
+        XCTAssertTrue(cells.staticTexts["USD"].exists)
     }
 
-    func testLoadingIndicatorAppearsAndDisappears() throws {
-        // The table background should be activity indicator initially
-        let table = app.tables.element
-        let indicator = table.otherElements["In progress"]
-        XCTAssertTrue(indicator.exists || table.exists, "Activity indicator or table should exist")
-        
-        // Wait for network fetch
-        sleep(3)
-        
-        XCTAssertTrue(table.cells.count > 0, "Table should have data after loading")
-    }
-
-    func testTappingNoteOpensIt() throws {
-        let euro = app.tables.cells.containing(.staticText, identifier: "EUR").element
-        XCTAssertTrue(euro.waitForExistence(timeout: 10), "Rates should load")
-        XCTAssertFalse(euro.isSelected, "Only the US dollar should start open")
+    func testTappingRowOpensIt() throws {
+        waitForRates()
+        let euro = cells.containing(.staticText, identifier: "EUR").element
+        XCTAssertFalse(euro.isSelected, "Only USD should start open")
 
         euro.tap()
-        XCTAssertTrue(euro.isSelected, "Tapped note should open")
+        XCTAssertTrue(euro.isSelected)
 
         euro.tap()
-        XCTAssertFalse(euro.isSelected, "Tapping again should close it")
+        XCTAssertFalse(euro.isSelected, "Second tap should close it")
     }
 
     func testSearchWithNoMatchExplainsWhy() throws {
-        try assertNoMatchMessageIsVisible()
+        assertNoMatchMessageIsVisible()
     }
 
     func testSearchWithNoMatchExplainsWhyInLandscape() throws {
         XCUIDevice.shared.orientation = .landscapeLeft
-        try assertNoMatchMessageIsVisible()
+        assertNoMatchMessageIsVisible()
     }
 
-    private func assertNoMatchMessageIsVisible() throws {
-        XCTAssertTrue(app.tables.cells.firstMatch.waitForExistence(timeout: 10), "Rates should load")
+    // MARK: - Helpers
 
-        let searchField = app.searchFields["Search currency..."]
+    private func waitForRates(file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(cells.firstMatch.waitForExistence(timeout: 10), "Rates should load", file: file, line: line)
+    }
+
+    private func assertNoMatchMessageIsVisible(file: StaticString = #filePath, line: UInt = #line) {
+        waitForRates(file: file, line: line)
         searchField.tap()
         searchField.typeText("zzz")
 
         let message = app.staticTexts["No currency matches “zzz”"]
-        XCTAssertTrue(message.waitForExistence(timeout: 3))
-        XCTAssertTrue(message.isHittable, "Message should not sit behind the keyboard")
-        XCTAssertEqual(app.tables.cells.count, 0)
+        XCTAssertTrue(message.waitForExistence(timeout: 3), file: file, line: line)
+        XCTAssertTrue(message.isHittable, "Message should not sit behind the keyboard", file: file, line: line)
+        XCTAssertEqual(cells.count, 0, file: file, line: line)
     }
 }

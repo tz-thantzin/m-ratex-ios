@@ -7,34 +7,42 @@
 
 import UIKit
 
-/// A currency in the list. Opening it turns the row into a panel with the rate in full.
 final class RateCell: UITableViewCell {
     static let reuseId = "RateCell"
 
     static var closedHeight: CGFloat { UIFontMetrics(forTextStyle: .body).scaledValue(for: 64) }
     static var openHeight: CGFloat { UIFontMetrics(forTextStyle: .body).scaledValue(for: 208) }
 
-    private let panel = UIView()
+    // Always visible
     private let codeLabel = UILabel()
     private let nameLabel = UILabel()
     private let rateLabel = UILabel()
+    private let separator = UIView()
+
+    // Visible when open
+    private let panel = UIView()
     private let amountLabel = UILabel()
     private let unitLabel = UILabel()
     private let reverseLabel = UILabel()
-    private let separator = UIView()
 
     private var summaryTop: NSLayoutConstraint!
     private var summaryHeight: NSLayoutConstraint!
 
+    // MARK: - Init
+
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
-        setup()
+        setupViews()
+        setupConstraints()
     }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        setup()
+        setupViews()
+        setupConstraints()
     }
+
+    // MARK: - Configuration
 
     func configure(with rate: CurrencyRate, isOpen: Bool, showsSeparator: Bool) {
         codeLabel.text = rate.code
@@ -50,24 +58,22 @@ final class RateCell: UITableViewCell {
     }
 
     func setOpen(_ isOpen: Bool, showsSeparator: Bool) {
-        // Evens out the space above and below the text inside the panel.
         summaryTop.constant = isOpen ? 8 : 0
         panel.alpha = isOpen ? 1 : 0
         rateLabel.alpha = isOpen ? 0 : 1
         separator.alpha = showsSeparator ? 1 : 0
-        codeLabel.textColor = isOpen ? .white : .label
-        nameLabel.textColor = isOpen ? .white.withAlphaComponent(0.8) : .supportingText
+        codeLabel.textColor = isOpen ? .onBrand : .label
+        nameLabel.textColor = isOpen ? .onBrandSecondary : .supportingText
 
         accessibilityTraits = isOpen ? [.button, .selected] : .button
-        // Leaves out whatever is faded.
         contentView.accessibilityElements = isOpen
             ? [codeLabel, nameLabel, amountLabel, unitLabel, reverseLabel]
             : [codeLabel, nameLabel, rateLabel]
     }
 
-    // MARK: Setup
+    // MARK: - Setup
 
-    private func setup() {
+    private func setupViews() {
         selectionStyle = .none
         backgroundColor = .clear
         contentView.clipsToBounds = true
@@ -77,41 +83,39 @@ final class RateCell: UITableViewCell {
         panel.layer.cornerCurve = .continuous
         separator.backgroundColor = .separator
 
-        setupLabels()
-        setupLayout()
-    }
-
-    private func setupLabels() {
         codeLabel.font = .scaled(size: 17, weight: .semibold, textStyle: .body)
         nameLabel.font = .preferredFont(forTextStyle: .subheadline)
-        rateLabel.font = .digits(size: 17, weight: .medium, textStyle: .body)
-        amountLabel.font = .digits(size: 44, weight: .semibold, textStyle: .body)
+        rateLabel.font = .scaledDigits(size: 17, weight: .medium, textStyle: .body)
+        rateLabel.textAlignment = .right
+
+        amountLabel.font = .scaledDigits(size: 44, weight: .semibold, textStyle: .body)
+        amountLabel.textColor = .onBrand
+        amountLabel.adjustsFontSizeToFitWidth = true
+        amountLabel.minimumScaleFactor = 0.5
+
         unitLabel.font = .preferredFont(forTextStyle: .subheadline)
-        reverseLabel.font = .digits(size: 15, weight: .regular, textStyle: .subheadline)
+        unitLabel.textColor = .onBrandSecondary
+        unitLabel.adjustsFontSizeToFitWidth = true
+        unitLabel.minimumScaleFactor = 0.7
+
+        reverseLabel.font = .scaledDigits(size: 15, weight: .regular, textStyle: .subheadline)
+        reverseLabel.textColor = .onBrandSecondary
 
         [codeLabel, nameLabel, rateLabel, amountLabel, unitLabel, reverseLabel].forEach {
             $0.adjustsFontForContentSizeCategory = true
         }
-        amountLabel.textColor = .white
-        unitLabel.textColor = .white.withAlphaComponent(0.8)
-        reverseLabel.textColor = .white.withAlphaComponent(0.8)
 
-        rateLabel.textAlignment = .right
-        amountLabel.adjustsFontSizeToFitWidth = true
-        amountLabel.minimumScaleFactor = 0.5
-        unitLabel.adjustsFontSizeToFitWidth = true
-        unitLabel.minimumScaleFactor = 0.7
-
-        // The rate must survive large text; the name may truncate.
+        // Truncate the name before the rate
         nameLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         rateLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
         rateLabel.setContentHuggingPriority(.required, for: .horizontal)
     }
 
-    private func setupLayout() {
+    private func setupConstraints() {
         let names = UIStackView(arrangedSubviews: [codeLabel, nameLabel])
         names.axis = .vertical
         names.spacing = 1
+
         let summary = UIStackView(arrangedSubviews: [names, rateLabel])
         summary.alignment = .center
         summary.spacing = 12
@@ -127,13 +131,14 @@ final class RateCell: UITableViewCell {
 
         summaryTop = summary.topAnchor.constraint(equalTo: contentView.topAnchor)
         summaryHeight = summary.heightAnchor.constraint(equalToConstant: Self.closedHeight)
-        // Follows the row while it opens and closes.
+
+        // Can't be required, the row is shorter than the panel's content while it animates
         let panelBottom = panel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
         panelBottom.priority = .defaultHigh
 
         NSLayoutConstraint.activate([
-            summaryHeight,
             summaryTop,
+            summaryHeight,
             summary.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 24),
             summary.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -24),
 
@@ -145,9 +150,11 @@ final class RateCell: UITableViewCell {
             amountLabel.topAnchor.constraint(equalTo: summary.bottomAnchor, constant: 4),
             amountLabel.leadingAnchor.constraint(equalTo: summary.leadingAnchor),
             amountLabel.trailingAnchor.constraint(equalTo: summary.trailingAnchor),
+
             unitLabel.topAnchor.constraint(equalTo: amountLabel.bottomAnchor),
             unitLabel.leadingAnchor.constraint(equalTo: summary.leadingAnchor),
             unitLabel.trailingAnchor.constraint(equalTo: summary.trailingAnchor),
+
             reverseLabel.topAnchor.constraint(equalTo: unitLabel.bottomAnchor, constant: 14),
             reverseLabel.leadingAnchor.constraint(equalTo: summary.leadingAnchor),
             reverseLabel.trailingAnchor.constraint(equalTo: summary.trailingAnchor),

@@ -4,15 +4,8 @@
 //
 //  Created by Thant Zin on 2025/8/11.
 //
-// Models/ForexModel.swift
 
-struct ForexModel: Codable {
-    let timestamp: String 
+struct ForexModel: Decodable {
+    let timestamp: String
     let rates: [String: String]
-
-    enum CodingKeys: String, CodingKey {
-        case timestamp
-        case rates
-    }
 }
-
